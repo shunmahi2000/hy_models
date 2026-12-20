@@ -1,0 +1,18 @@
+# Data & Model Weights
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+models/base/*
+models/adapters/*
+models/merged/*
+!models/**/.gitkeep
+
+# Python & Environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+wandb/
+mlruns/
