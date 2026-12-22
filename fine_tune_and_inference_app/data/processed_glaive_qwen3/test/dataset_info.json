@@ -1,0 +1,40 @@
+{
+  "builder_name": "json",
+  "citation": "",
+  "config_name": "default",
+  "dataset_name": "glaive-function-calling-v2",
+  "dataset_size": 254485835,
+  "description": "",
+  "download_size": 271190065,
+  "features": {
+    "text": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "messages_json": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "tools_json": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": "",
+  "size_in_bytes": 525675900,
+  "splits": {
+    "train": {
+      "name": "train",
+      "num_bytes": 254485835,
+      "num_examples": 112960,
+      "dataset_name": "glaive-function-calling-v2"
+    }
+  },
+  "version": {
+    "version_str": "0.0.0",
+    "major": 0,
+    "minor": 0,
+    "patch": 0
+  }
+}

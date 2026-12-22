@@ -18,7 +18,7 @@ ENV_PATH = Path(__file__).resolve().parents[1] / ".env"
 load_dotenv(dotenv_path=ENV_PATH)
 
 # Import your route modules (Phase 6.3)
-from src.api.routes import health, chat
+from src.api.routes import health, chat, jobs
 # Optional: from src.api.routes import jobs
 
 # Configure structured logging
@@ -134,7 +134,7 @@ def create_app() -> FastAPI:
     # 4. Register Routers (Phase 6.3)
     app.include_router(health.router, tags=["Health"])
     app.include_router(chat.router, prefix="/v1", tags=["Chat"])
-    # Optional: app.include_router(jobs.router, prefix="/v1", tags=["Fine-Tuning"])
+    app.include_router(jobs.router, prefix="/v1", tags=["Jobs"])
 
     return app
 
