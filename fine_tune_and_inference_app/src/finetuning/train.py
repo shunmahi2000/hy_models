@@ -1,4 +1,3 @@
-# src/finetuning/train.py
 import logging
 from typing import Callable, Optional
 import torch
@@ -114,7 +113,8 @@ def train(
         per_device_train_batch_size=1 if not is_cuda else 4,  # Single sequence per forward pass on MPS
         per_device_eval_batch_size=1 if not is_cuda else 4,   # Prevents OOM during eval steps
         gradient_accumulation_steps=16 if not is_cuda else 4, # Keeps effective batch size = 16
-        gradient_checkpointing=False,                          # Recomputes activations instead of storing them
+        gradient_checkpointing=True,                          # Recomputes activations instead of storing them
+        # gradient_checkpointing=False stores intermediate tensors across all 28 layers for 1024 tokens	~1.50 – 2.50 GB
         gradient_checkpointing_kwargs={"use_reentrant": False},
         learning_rate=learning_rate,
         lr_scheduler_type="cosine",
@@ -123,11 +123,13 @@ def train(
         bf16=True,  # Use fp16/fp32 on MPS, bf16 on CUDA
         fp16=False,
         logging_steps=5,
-        eval_strategy="steps",
+        eval_strategy="no" if not is_cuda else "steps",
+        # using no eval_strategy on MPS prevents OOM during eval steps, but disables eval metrics logging
         eval_steps=200,
         save_strategy="steps",
         save_steps=200,
         save_total_limit=2,
+        dataloader_pin_memory=False if not is_cuda else True,
         report_to="none",
     )
 
